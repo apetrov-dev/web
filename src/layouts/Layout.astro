@@ -1,5 +1,7 @@
 ---
-import '../styles/global.css';
+import '../styles/tokens.css';
+import '../styles/fonts.css';
+import '../styles/components.css';
 import { site } from '../data/site';
 
 interface Props {
@@ -12,10 +14,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
 
@@ -33,6 +36,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:description" content={description} />
 
     <script is:inline src="/theme-init.js"></script>
+    <script is:inline src="/theme-toggle.js" defer></script>
   </head>
   <body>
     <slot />

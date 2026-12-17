@@ -109,7 +109,7 @@
 
 /* ---- External marker: ↗ in an inline-block span so it is not underlined (8.4) ---- */
 .engagement-title .arrow,
-.footer-nav .arrow { display: inline-block; margin-left: 1px; font-size: 0.85em; text-decoration: none; }
+.footer-nav .arrow { display: inline-block; margin-left: 1px; font-size: 0.9em; text-decoration: none; }
 
 /* ---- Footer (8.14) ---- */
 .footer { margin-top: var(--space-16); border-top: var(--rule-strong); padding-block: var(--space-10) var(--space-12); }
