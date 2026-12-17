@@ -3,7 +3,8 @@
  * The header selector is a segmented control of three buttons
  * ([data-theme-set]) that becomes a single cycling button ([data-theme-cycle])
  * below 768px. The choice persists in localStorage["ds-theme"] as "light",
- * "dark" or "system"; "system" follows the OS preference and survives a
+ * "dark" or "system"; with nothing stored (or on any other value) the
+ * default is "system", which follows the OS preference and survives a
  * reload via theme-init.js.
  */
 (function () {
@@ -16,7 +17,7 @@
     } catch (e) {
       /* ignore */
     }
-    return ORDER.indexOf(t) > -1 ? t : 'light';
+    return ORDER.indexOf(t) > -1 ? t : 'system';
   }
 
   function applyTheme(mode) {
