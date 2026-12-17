@@ -50,17 +50,9 @@
 .nav-link:hover::after { background-color: var(--border-strong); }
 .nav-link:focus-visible { outline: var(--focus-ring); outline-offset: -2px; border-radius: var(--radius-sm); }
 .nav-actions { display: flex; flex: none; align-items: center; gap: var(--space-2); margin-left: auto; }
-/* The cycling button and the menu button exist only in the compact bar. */
-.nav .nav-menu-btn, .nav .theme-cycle { display: none; }
+/* The cycling button exists only in the compact bar (below 768px). */
+.nav .theme-cycle { display: none; }
 .nav .theme-cycle { min-width: 72px; font-family: var(--font-mono); font-size: var(--type-mono-label-size); font-weight: var(--font-weight-medium); letter-spacing: var(--type-mono-label-ls); text-transform: uppercase; }
-/* Links move behind the menu button below 1024px. */
-@media (max-width: 1023px) {
-  .nav--sticky .nav-links { display: none; }
-  .nav--sticky .nav-menu-btn { display: inline-flex; }
-  .nav--sticky.is-open .nav-links { display: flex; flex-direction: column; align-items: stretch; position: absolute; left: 0; right: 0; top: 100%; z-index: var(--z-nav); background: var(--surface-panel); border-bottom: var(--rule-hairline); padding: var(--space-2) var(--grid-margin) var(--space-4); }
-  .nav--sticky.is-open .nav-link { height: 44px; }
-  .nav--sticky.is-open .nav-link::after { left: 0; right: auto; width: 16px; bottom: 6px; }
-}
 /* Below 768px the theme selector becomes one button that cycles light → dark → system. */
 @media (max-width: 767px) {
   .nav--sticky .seg { display: none; }
@@ -75,7 +67,7 @@
 .seg-btn[aria-pressed="true"] { background: var(--surface-primary); color: var(--text-on-primary); }
 .seg-btn:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 
-/* ---- Buttons (8.3) — used for the theme-cycle and menu controls ---- */
+/* ---- Buttons (8.3) — used for the theme-cycle control ---- */
 .btn {
   --_bg: transparent; --_fg: var(--text-primary); --_bd: transparent;
   --_bg-h: var(--surface-subtle); --_bd-h: var(--text-primary); --_fg-h: var(--_fg);
@@ -111,24 +103,16 @@
 .engagement-title .arrow,
 .footer-nav .arrow { display: inline-block; margin-left: 1px; font-size: 0.9em; text-decoration: none; }
 
-/* ---- Footer (8.14) ---- */
+/* ---- Footer (8.14) — single Elsewhere column above the © row ---- */
 .footer { margin-top: var(--space-16); border-top: var(--rule-strong); padding-block: var(--space-10) var(--space-12); }
 .footer-inner { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); column-gap: var(--grid-gutter); row-gap: var(--space-6); }
-.footer-inner > :first-child { grid-column: 1 / span 6; }
-.footer-brand { font-size: var(--type-body-size); line-height: 1.4; font-weight: var(--font-weight-semibold); }
-.footer-text { margin-top: var(--space-2); font-size: var(--type-body-sm-size); line-height: 1.6; color: var(--text-secondary); max-width: 34ch; }
-.footer-nav { grid-column: span 3; }
+.footer-nav { grid-column: 1 / -1; }
 .footer-nav h3 { margin-bottom: var(--space-3); font: var(--font-weight-medium) var(--type-mono-label-size)/var(--type-mono-label-lh) var(--font-mono); letter-spacing: var(--type-mono-label-ls); text-transform: uppercase; color: var(--text-muted); }
 .footer-nav ul { display: grid; gap: var(--space-2); font-size: var(--type-body-sm-size); }
 .footer-nav a { color: var(--text-secondary); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
 .footer-nav a:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--accent-primary); }
 .footer-nav a:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); justify-content: space-between; margin-top: var(--space-6); padding-top: var(--space-4); border-top: var(--rule-hairline); font: var(--font-weight-regular) var(--type-mono-label-size)/1.6 var(--font-mono); color: var(--text-muted); }
-@media (max-width: 1023px) {
-  .footer-inner > :first-child { grid-column: 1 / -1; }
-  .footer-nav { grid-column: span 4; }
-}
-@media (max-width: 767px) { .footer-nav { grid-column: 1 / -1; } }
 
 /* ---- Print: paper is always light (tokens.css section 11) ---- */
 @media print {

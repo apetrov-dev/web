@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
   <header class="nav nav--sticky">
     <div class="container nav-inner">
       <a class="nav-brand" href="/">{site.name}</a>
-      <nav class="nav-links" id="site-menu" aria-label="Page sections">
+      <nav class="nav-links" aria-label="Page sections">
         <a class="nav-link" href="#projects">Projects</a>
       </nav>
       <div class="nav-actions">
@@ -19,7 +19,6 @@ const year = new Date().getFullYear();
           <button class="seg-btn" type="button" data-theme-set="system" aria-pressed="false">System</button>
         </div>
         <button class="btn btn--secondary btn--sm theme-cycle" type="button" data-theme-cycle aria-label="Color theme">Light</button>
-        <button class="btn btn--secondary btn--sm nav-menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>Menu</button>
       </div>
     </div>
   </header>
@@ -74,10 +73,6 @@ const year = new Date().getFullYear();
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">
-        <div>
-          <p class="footer-brand">{site.name}</p>
-          <p class="footer-text">{site.bio}</p>
-        </div>
         <nav class="footer-nav" aria-label="Elsewhere">
           <h3>Elsewhere</h3>
           <ul>

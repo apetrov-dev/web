@@ -55,14 +55,4 @@
 
   /* Sync the control with the theme applied before paint. */
   applyTheme(storedTheme());
-
-  /* Below 1024px the nav links sit behind the Menu button (design system 8.1). */
-  var nav = document.querySelector('header.nav');
-  var menuBtn = document.querySelector('[data-menu-toggle]');
-  if (nav && menuBtn) {
-    menuBtn.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
-  }
 })();
